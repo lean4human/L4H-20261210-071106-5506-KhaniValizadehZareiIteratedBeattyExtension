@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071106-5506-KhaniValizadehZareiIteratedBeattyExtension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a real modulus $\\alpha>1$, define $f_\\alpha(k)=\\lfloor\\alpha k\\rfloor$ on positive integers. Write $f_\\alpha^{\\circ n}$ for the $n$-fold composition of $f_\\alpha$, and write $\\{t\\}=t-\\lfloor t\\rfloor$ for the fractional part of $t$.\n\nFor every irrational $\\alpha$ with $1<\\alpha<(3+\\sqrt{5})/2$ and all positive integers $n$ and $x$, is the existence of a positive integer $k$ with $f_\\alpha^{\\circ n}(k)=x$ equivalent to the following conditions?\n\n$$\n1-\\frac{1}{\\alpha}<\\left\\{\\frac{x}{\\alpha}\\right\\}<1\n$$\n\nFor every integer $i$ with $2\\le i\\le n$, also require\n\n$$\n1-\\frac{2}{\\alpha}\n<\n\\left\\{\\frac{x}{\\alpha^i}\\right\\}\n-\n\\frac{\\left\\{x/\\alpha^{i-1}\\right\\}}{\\alpha}\n<\n1-\\frac{1}{\\alpha}.\n$$",
+          "title": "Extending the iterated Beatty range criterion to smaller moduli (Khani–Valizadeh–Zarei, Question 1)",
+          "value": "The question tests how far the paper’s fractional-part criterion for the range of repeated Beatty composition extends below the stated threshold."
+        },
+        "zh": {
+          "statement": "对实数模数 $\\alpha>1$，在正整数上定义 $f_\\alpha(k)=\\lfloor\\alpha k\\rfloor$。记 $f_\\alpha^{\\circ n}$ 为 $f_\\alpha$ 的 $n$ 次复合，记 $\\{t\\}=t-\\lfloor t\\rfloor$ 为 $t$ 的小数部分。\n\n对每个满足 $1<\\alpha<(3+\\sqrt{5})/2$ 的无理数 $\\alpha$ 和任意正整数 $n,x$，存在正整数 $k$ 使 $f_\\alpha^{\\circ n}(k)=x$ 是否等价于以下条件？\n\n$$\n1-\\frac{1}{\\alpha}<\\left\\{\\frac{x}{\\alpha}\\right\\}<1\n$$\n\n此外，对每个满足 $2\\le i\\le n$ 的整数 $i$，均要求\n\n$$\n1-\\frac{2}{\\alpha}\n<\n\\left\\{\\frac{x}{\\alpha^i}\\right\\}\n-\n\\frac{\\left\\{x/\\alpha^{i-1}\\right\\}}{\\alpha}\n<\n1-\\frac{1}{\\alpha}.\n$$",
+          "title": "较小模数下的迭代贝蒂序列值域判据（Khani–Valizadeh–Zarei 第 1 题）",
+          "value": "此题检验论文的迭代贝蒂值域小数部分判据能否推广到主定理阈值以下的模数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohsen Khani",
+          "Ali N. Valizadeh",
+          "Afshin Zarei"
+        ],
+        "locator": "Question 1, printed p. 8 (PDF p. 8). The main theorem and equation (1) are on printed p. 1.",
+        "path": "README.md",
+        "prior_credit": "Khani, Valizadeh and Zarei ask Question 1 in arXiv:2607.12817v1. TrureTuring refutes its universal extension on positive naturals with the third iterate at modulus √2 and range element 2.",
+        "revision": "e94a78afb1fc5c6dbe183dcf8ff3f943adb9c3d6",
+        "sha256": "6c776c629a8acec3197f0a5a7d97d3183b5c3794f1187fd440ab28352471f980"
+      },
+      "state": "preparing",
+      "target_digest": "ff8c92102a03678f4ea07f98bc59a280e90442c6372717ee3699827d2b721c83"
+    }
+  }
 }

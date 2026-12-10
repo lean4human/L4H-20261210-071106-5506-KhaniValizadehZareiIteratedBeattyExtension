@@ -24,6 +24,30 @@
           "value": "此题检验论文的迭代贝蒂值域小数部分判据能否推广到主定理阈值以下的模数。"
         }
       },
+      "review": {
+        "boundary_cases": "The two outer modulus endpoints are excluded and the internal split is included. Both chains of comparisons are strict. At n=1 the higher-index condition has no instances. The n, x and k guards exclude zero.",
+        "correspondence": {
+          "conclusion": "A positive preimage under the n-th iterate exists if and only if the first strict fractional-part condition and every guarded later strict condition hold.",
+          "correspondence": "Each clause pairs a verbatim frozen README excerpt with a verbatim fragment from Target.lean. The original paper supplies the definitions, inequalities and lower-interval question at the listed coordinates.",
+          "definitions": "The Beatty map takes the floor after multiplication by a real modulus. Its n-th iterate is repeated composition, and Int.fract implements the paper’s real fractional part.",
+          "hypotheses": "The frozen version ranges over irrational real α with 1 < α < (3+√5)/2, positive n and x, and positive preimages. Every later test is guarded by 2 ≤ i ≤ n.",
+          "reviewer": "site-review-jFQT-UBmfTRnqqI_JnGMsH72R0b2wDryekq8EM5UHFQ",
+          "scope": "The whole interval displayed in Question 1 supplies the registered modulus domain, including the internal split omitted by the printed union. The registration explicitly uses positive naturals. Question 2 has its own mixed-modulus coordinate.",
+          "source_statement": "Question 1 on p. 8 of arXiv:2607.12817v1 asks whether the p. 1 theorem and equation (1) still hold for irrational moduli in the indicated lower interval."
+        },
+        "dependencies": "The target imports Mathlib for natural floor, function iteration and real irrationality. Its floor, range and test definitions are local. The separate Solution.lean imports the fixed upstream refutation.",
+        "domains": "The modulus is irrational real. Iteration count, tested value and existential preimage are positive naturals. Bounded natural indices give the same index set as integers between 2 and n.",
+        "evidence": {
+          "audit_sha256": "dab2fe829444a37564c216a80d6b632664679e292fafc3aee734e25244d78bff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "677c4e3f02fda78608bc4373a66a48401d70a34d2d493f70c7b57c8387bebcf2"
+        },
+        "nonvacuity": "The fixed upstream instance with α=√2, n=3, x=2 and k=2 is admitted. It exercises both the range-side obligation and the test at i=3. The first test is still required when n=1.",
+        "preparer": "site-publication-e94a78afb1fc5c6dbe183dcf8ff3f943adb9c3d6",
+        "reviewer": "site-review-jFQT-UBmfTRnqqI_JnGMsH72R0b2wDryekq8EM5UHFQ",
+        "source_sha256": "6c776c629a8acec3197f0a5a7d97d3183b5c3794f1187fd440ab28352471f980",
+        "target_digest": "ff8c92102a03678f4ea07f98bc59a280e90442c6372717ee3699827d2b721c83"
+      },
       "source": {
         "authors": [
           "Mohsen Khani",
@@ -36,7 +60,7 @@
         "revision": "e94a78afb1fc5c6dbe183dcf8ff3f943adb9c3d6",
         "sha256": "6c776c629a8acec3197f0a5a7d97d3183b5c3794f1187fd440ab28352471f980"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ff8c92102a03678f4ea07f98bc59a280e90442c6372717ee3699827d2b721c83"
     }
   }

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Because αk≥k for positive k, flooring leaves the value at least k and keeps each intermediate iterate positive.",
+      "clause": "floor-map",
+      "conclusion": "The map value is exactly the floor of α times k, and that single map is reused throughout the composition.",
+      "definitions": "Lean multiplies α by the real cast of k and takes the natural floor of the real product.",
+      "dependencies": "The operation uses natural floor from Mathlib.Algebra.Order.Floor.Semiring, with k cast from natural to real.",
+      "hypotheses": "Under α>1 and k≥1 the product is nonnegative, so the natural floor agrees with the ordinary integer floor.",
+      "nonvacuity": "The fixed upstream record includes the admitted floor-map input α=√2 and k=2.",
+      "quantifiers": "For each admissible real modulus α the definition gives a unary map acting on every positive natural input k.",
+      "scope_and_credit": "The authors define the floor map in §1. Positive inputs are the explicitly registered interpretation of the source’s natural-number domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition retains fractional part zero at integral quotients, including when an irrational modulus has a rational power.",
+      "clause": "fractional-part",
+      "conclusion": "Each displayed fractional-part brace pair corresponds to Int.fract of the whole enclosed quotient.",
+      "definitions": "Int.fract takes a real number minus its integer floor, as defined in the paper and frozen README.",
+      "dependencies": "The target uses Mathlib’s real Int.fract and coerces the tested natural x into the reals before division.",
+      "hypotheses": "In these tests α>1 guarantees that the modulus and its natural powers are positive denominators.",
+      "nonvacuity": "Each tested quotient is a real argument to a total fractional-part operation, with its denominator positive in the target.",
+      "quantifiers": "The notation applies to arbitrary real t. The tests instantiate t with x divided by α or one of its designated powers.",
+      "scope_and_credit": "The definition of fractional part is attributed to the original paper’s §1, immediately before the theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the range is that of a single application. The frozen domain excludes n=0 and k=0.",
+      "clause": "iterated-range",
+      "conclusion": "Equality of the n-fold iterate at that preimage with x is precisely membership in the positive-input iterate range.",
+      "definitions": "Function.iterate composes the same floor map n times, taking the floor after multiplication at each application.",
+      "dependencies": "The range definition uses the local floor map and iteration from Mathlib.Logic.Function.Iterate.",
+      "hypotheses": "The outer guards give n≥1 and x≥1. The separate condition inside the existential gives k≥1.",
+      "nonvacuity": "The upstream declaration exhibits range membership with α=√2, n=3, x=2 and positive preimage k=2.",
+      "quantifiers": "For each fixed eligible α, n and x, the range predicate existentially quantifies a positive natural k.",
+      "scope_and_credit": "Paper §1.2 distinguishes repeated floor-map composition from a single floor at the powered modulus. The frozen target uses repeated composition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints 1 and c are excluded. The interior split is included by the whole interval on the left of the printed equality.",
+      "clause": "universal-domain",
+      "conclusion": "Every eligible triple must satisfy the range-test equivalence, including irrational values inside either printed branch.",
+      "definitions": "Real.sqrt 5 and the explicit grouping of the numerator give the exact threshold (3+√5)/2.",
+      "dependencies": "The modulus uses real square root and irrationality from the pinned Mathlib setting. The paper’s two polynomials explain the printed split.",
+      "hypotheses": "The target guards the modulus by irrationality and both strict bounds, and guards n and x by positivity.",
+      "nonvacuity": "The recorded instance α=√2, n=3, x=2 satisfies the modulus guards and the positive-natural guards.",
+      "quantifiers": "The real α is universal under each modulus guard, followed by independently universal natural n and x.",
+      "scope_and_credit": "The paper leaves the zero convention unresolved and omits the interior split from the printed union. The frozen target specifies positive naturals and the whole interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 the first test is still required. For n≥2 the additional bounded tests also enter the conjunction.",
+      "clause": "biconditional",
+      "conclusion": "Range membership implies the full test and the full test implies range membership. The fixed refutation defeats the first implication.",
+      "definitions": "The left predicate is membership under the actual iterate. The right predicate conjoins the first strict test and the quantified later tests.",
+      "dependencies": "The target directly connects its two local predicates by Iff. The upstream refutation enters through the proof candidate.",
+      "hypotheses": "The real modulus, iteration count, tested value and preimage retain their separate source guards on both sides of the equivalence.",
+      "nonvacuity": "The pinned proof exercises the range-to-test implication with its admitted range member at the third iterate.",
+      "quantifiers": "The equivalence is asserted in both directions for every eligible α, n and x under the same outer guards.",
+      "scope_and_credit": "The authors pose this extension of their p. 1 biconditional. The pinned TrureTuring result establishes its negation in the registered scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition applies at n=1. Equality at either endpoint fails the corresponding strict comparison.",
+      "clause": "first-test",
+      "conclusion": "The strict lower bound is 1−1/α and the strict upper bound is 1. Both comparisons occur verbatim in the Lean target.",
+      "definitions": "Its middle term is the fractional part of the whole quotient x/α. Lean expands the comparison chain into a conjunction.",
+      "dependencies": "The comparisons use real division and Mathlib Int.fract after coercion of x from ℕ to ℝ.",
+      "hypotheses": "The domain gives α>1 and x≥1, preserving the assigned real modulus and positive tested value.",
+      "nonvacuity": "Admitted positive moduli and values exist, and the first test remains a genuine condition on those values when n=1.",
+      "quantifiers": "The first condition applies once for every eligible α, n and x and binds no later index.",
+      "scope_and_credit": "The paper prints this first condition in the theorem and identifies the one-step criterion as folklore in §1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 there are no higher-index tests. At n≥2 both 2 and n are included, and i−1 agrees with ordinary predecessor on that domain.",
+      "clause": "higher-tests",
+      "conclusion": "The bounds are strict, with 1−2/α below and 1−1/α above, as in equation (1) and its equivalent ρ notation on p. 3.",
+      "definitions": "The expression takes fract(x/α^i) minus fract(x/α^(i−1)) divided by α. The final division is outside the second fractional part.",
+      "dependencies": "The test uses natural powers of a real, real division, and Mathlib’s fractional-part operation Int.fract.",
+      "hypotheses": "Both index guards are inclusive. The positive modulus ensures that every real quotient in the test is defined.",
+      "nonvacuity": "The fixed proof exercises i=n=3 and contradicts the upper bound of this exact condition.",
+      "quantifiers": "Every natural i with 2≤i≤n is tested. These are exactly the same indices as the bounded integers in the frozen prose.",
+      "scope_and_credit": "Equation (1) is the authors’ formula. The TrureTuring declaration uses it without modification on the lower interval of Question 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "677c4e3f02fda78608bc4373a66a48401d70a34d2d493f70c7b57c8387bebcf2",
+  "repository": "lean4human/L4H-20261210-071106-5506-KhaniValizadehZareiIteratedBeattyExtension",
+  "reviewer_operation": "site-review-jFQT-UBmfTRnqqI_JnGMsH72R0b2wDryekq8EM5UHFQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full frozen statement and assumptions against p. 8 Question 1 and the p. 1 theorem and equation (1), using p. 2 equation (2) and the notation on p. 3 to confirm the formulas. The clauses cover the real floor map, fractional part, repeated composition and positive preimage, the full quantified domain, the biconditional, and both strict tests. The registered positive-natural convention and whole lower interval are explicit. The paper’s omitted split point and its separate mixed-modulus Question 2 are accounted for.",
+  "source_digest": "6c776c629a8acec3197f0a5a7d97d3183b5c3794f1187fd440ab28352471f980",
+  "target_id": "proposition"
+}

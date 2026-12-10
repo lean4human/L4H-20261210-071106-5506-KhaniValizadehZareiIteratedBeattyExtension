@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a real modulus $\\alpha>1$, define $f_\\alpha(k)=\\lfloor\\alpha k\\rfloor$ on positive integers.",
+      "id": "floor-map",
+      "lean_fragment": "noncomputable def khaniValizadehZareiBeatty (α : ℝ) (k : ℕ) : ℕ :=\n  ⌊α * (k : ℝ)⌋₊",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write $\\{t\\}=t-\\lfloor t\\rfloor$ for the fractional part of $t$.",
+      "id": "fractional-part",
+      "lean_fragment": "Int.fract ((x : ℝ) / α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is the existence of a positive integer $k$ with $f_\\alpha^{\\circ n}(k)=x$",
+      "id": "iterated-range",
+      "lean_fragment": "∃ k : ℕ, 1 ≤ k ∧ (khaniValizadehZareiBeatty α)^[n] k = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every irrational $\\alpha$ with $1<\\alpha<(3+\\sqrt{5})/2$ and all positive integers $n$ and $x$",
+      "id": "universal-domain",
+      "lean_fragment": "∀ α : ℝ, Irrational α → 1 < α → α < (3 + Real.sqrt 5) / 2 →\n    ∀ n : ℕ, 1 ≤ n → ∀ x : ℕ, 1 ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is the existence of a positive integer $k$ with $f_\\alpha^{\\circ n}(k)=x$ equivalent to the following conditions?",
+      "id": "biconditional",
+      "lean_fragment": "(khaniValizadehZareiBeattyRange α n x ↔ khaniValizadehZareiBeattyTest α n x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1-\\frac{1}{\\alpha}<\\left\\{\\frac{x}{\\alpha}\\right\\}<1",
+      "id": "first-test",
+      "lean_fragment": "1 - 1 / α < Int.fract ((x : ℝ) / α) ∧ Int.fract ((x : ℝ) / α) < 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $i$ with $2\\le i\\le n$, also require\n\n$$\n1-\\frac{2}{\\alpha}\n<\n\\left\\{\\frac{x}{\\alpha^i}\\right\\}\n-\n\\frac{\\left\\{x/\\alpha^{i-1}\\right\\}}{\\alpha}\n<\n1-\\frac{1}{\\alpha}.\n$$",
+      "id": "higher-tests",
+      "lean_fragment": "∀ i : ℕ, 2 ≤ i → i ≤ n →\n      1 - 2 / α < Int.fract ((x : ℝ) / α ^ i) -\n        Int.fract ((x : ℝ) / α ^ (i - 1)) / α ∧\n      Int.fract ((x : ℝ) / α ^ i) -\n        Int.fract ((x : ℝ) / α ^ (i - 1)) / α < 1 - 1 / α",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e94a78afb1fc5c6dbe183dcf8ff3f943adb9c3d6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement explicitly adopts positive naturals and the whole lower open interval. It records the complete range-test biconditional for every eligible modulus, iterate and value. The prepared citation provides its negation.",
+      "credit": "Mohsen Khani, Ali N. Valizadeh and Afshin Zarei ask Question 1 on p. 8 of arXiv:2607.12817v1. TrureTuring supplies the negative answer for the registered target through the pinned declaration IteratedBeattyRangeRefutation.result.",
+      "motivation": "The paper characterizes ranges of repeated Beatty composition by strict fractional-part inequalities above its modulus threshold. Question 1 asks whether the same criterion extends below that threshold.",
+      "statement": "For a real modulus $\\alpha>1$, define $f_\\alpha(k)=\\lfloor\\alpha k\\rfloor$ on positive integers. Write $f_\\alpha^{\\circ n}$ for the $n$-fold composition of $f_\\alpha$, and write $\\{t\\}=t-\\lfloor t\\rfloor$ for the fractional part of $t$.\n\nFor every irrational $\\alpha$ with $1<\\alpha<(3+\\sqrt{5})/2$ and all positive integers $n$ and $x$, is the existence of a positive integer $k$ with $f_\\alpha^{\\circ n}(k)=x$ equivalent to the following conditions?\n\n$$\n1-\\frac{1}{\\alpha}<\\left\\{\\frac{x}{\\alpha}\\right\\}<1\n$$\n\nFor every integer $i$ with $2\\le i\\le n$, also require\n\n$$\n1-\\frac{2}{\\alpha}\n<\n\\left\\{\\frac{x}{\\alpha^i}\\right\\}\n-\n\\frac{\\left\\{x/\\alpha^{i-1}\\right\\}}{\\alpha}\n<\n1-\\frac{1}{\\alpha}.\n$$",
+      "title": "Extending the iterated Beatty range criterion to smaller moduli (Khani–Valizadeh–Zarei, Question 1)"
+    },
+    "zh": {
+      "contribution": "冻结目标明确采用正自然数和阈值以下的整个开区间，将每个符合条件的模数、迭代次数和待测值纳入同一双向命题。拟提交的引用给出该完整命题的否定。",
+      "credit": "Mohsen Khani、Ali N. Valizadeh 和 Afshin Zarei 在 arXiv:2607.12817v1 第 8 页提出第 1 题。TrureTuring 的固定声明 IteratedBeattyRangeRefutation.result 否证本站登记的全称命题。",
+      "motivation": "论文在模数阈值以上用严格的小数部分不等式刻画迭代贝蒂映射的值域。第 1 题问同一组判据能否推广到阈值以下。",
+      "statement": "对实数模数 $\\alpha>1$，在正整数上定义 $f_\\alpha(k)=\\lfloor\\alpha k\\rfloor$。记 $f_\\alpha^{\\circ n}$ 为 $f_\\alpha$ 的 $n$ 次复合，记 $\\{t\\}=t-\\lfloor t\\rfloor$ 为 $t$ 的小数部分。\n\n对每个满足 $1<\\alpha<(3+\\sqrt{5})/2$ 的无理数 $\\alpha$ 和任意正整数 $n,x$，存在正整数 $k$ 使 $f_\\alpha^{\\circ n}(k)=x$ 是否等价于以下条件？\n\n$$\n1-\\frac{1}{\\alpha}<\\left\\{\\frac{x}{\\alpha}\\right\\}<1\n$$\n\n此外，对每个满足 $2\\le i\\le n$ 的整数 $i$，均要求\n\n$$\n1-\\frac{2}{\\alpha}\n<\n\\left\\{\\frac{x}{\\alpha^i}\\right\\}\n-\n\\frac{\\left\\{x/\\alpha^{i-1}\\right\\}}{\\alpha}\n<\n1-\\frac{1}{\\alpha}.\n$$",
+      "title": "较小模数下的迭代贝蒂序列值域判据（Khani–Valizadeh–Zarei 第 1 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071106-5506-KhaniValizadehZareiIteratedBeattyExtension",
+  "review_scope": {
+    "boundary_cases": "The two outer modulus endpoints are excluded and the internal split is included. Both chains of comparisons are strict. At n=1 the higher-index condition has no instances. The n, x and k guards exclude zero.",
+    "correspondence": {
+      "conclusion": "A positive preimage under the n-th iterate exists if and only if the first strict fractional-part condition and every guarded later strict condition hold.",
+      "correspondence": "Each clause pairs a verbatim frozen README excerpt with a verbatim fragment from Target.lean. The original paper supplies the definitions, inequalities and lower-interval question at the listed coordinates.",
+      "definitions": "The Beatty map takes the floor after multiplication by a real modulus. Its n-th iterate is repeated composition, and Int.fract implements the paper’s real fractional part.",
+      "hypotheses": "The frozen version ranges over irrational real α with 1 < α < (3+√5)/2, positive n and x, and positive preimages. Every later test is guarded by 2 ≤ i ≤ n.",
+      "reviewer": "site-review-jFQT-UBmfTRnqqI_JnGMsH72R0b2wDryekq8EM5UHFQ",
+      "scope": "The whole interval displayed in Question 1 supplies the registered modulus domain, including the internal split omitted by the printed union. The registration explicitly uses positive naturals. Question 2 has its own mixed-modulus coordinate.",
+      "source_statement": "Question 1 on p. 8 of arXiv:2607.12817v1 asks whether the p. 1 theorem and equation (1) still hold for irrational moduli in the indicated lower interval."
+    },
+    "dependencies": "The target imports Mathlib for natural floor, function iteration and real irrationality. Its floor, range and test definitions are local. The separate Solution.lean imports the fixed upstream refutation.",
+    "domains": "The modulus is irrational real. Iteration count, tested value and existential preimage are positive naturals. Bounded natural indices give the same index set as integers between 2 and n.",
+    "nonvacuity": "The fixed upstream instance with α=√2, n=3, x=2 and k=2 is admitted. It exercises both the range-side obligation and the test at i=3. The first test is still required when n=1.",
+    "preparer": "site-publication-e94a78afb1fc5c6dbe183dcf8ff3f943adb9c3d6",
+    "reviewer": "site-review-jFQT-UBmfTRnqqI_JnGMsH72R0b2wDryekq8EM5UHFQ",
+    "source_sha256": "6c776c629a8acec3197f0a5a7d97d3183b5c3794f1187fd440ab28352471f980",
+    "target_digest": "ff8c92102a03678f4ea07f98bc59a280e90442c6372717ee3699827d2b721c83"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohsen Khani",
+      "Ali N. Valizadeh",
+      "Afshin Zarei"
+    ],
+    "locator": "Question 1, printed p. 8 (PDF p. 8). The main theorem and equation (1) are on printed p. 1.",
+    "path": "README.md",
+    "prior_credit": "Khani, Valizadeh and Zarei ask Question 1 in arXiv:2607.12817v1. TrureTuring refutes its universal extension on positive naturals with the third iterate at modulus √2 and range element 2.",
+    "revision": "e94a78afb1fc5c6dbe183dcf8ff3f943adb9c3d6",
+    "sha256": "6c776c629a8acec3197f0a5a7d97d3183b5c3794f1187fd440ab28352471f980"
+  },
+  "source_digest": "6c776c629a8acec3197f0a5a7d97d3183b5c3794f1187fd440ab28352471f980",
+  "sources": {
+    "README.md": {
+      "sha256": "6c776c629a8acec3197f0a5a7d97d3183b5c3794f1187fd440ab28352471f980"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Floor.Semiring\nimport Mathlib.Logic.Function.Iterate\nimport Mathlib.NumberTheory.Real.Irrational\n\n/-- The Beatty map applies a floor after multiplication. -/\nnoncomputable def khaniValizadehZareiBeatty (α : ℝ) (k : ℕ) : ℕ :=\n  ⌊α * (k : ℝ)⌋₊\n\n/-- Membership in the range of the iterate on positive inputs. -/\ndef khaniValizadehZareiBeattyRange (α : ℝ) (n x : ℕ) : Prop :=\n  ∃ k : ℕ, 1 ≤ k ∧ (khaniValizadehZareiBeatty α)^[n] k = x\n\n/-- The strict fractional-part conditions from the main theorem. -/\ndef khaniValizadehZareiBeattyTest (α : ℝ) (n x : ℕ) : Prop :=\n  (1 - 1 / α < Int.fract ((x : ℝ) / α) ∧ Int.fract ((x : ℝ) / α) < 1) ∧\n    ∀ i : ℕ, 2 ≤ i → i ≤ n →\n      1 - 2 / α < Int.fract ((x : ℝ) / α ^ i) -\n        Int.fract ((x : ℝ) / α ^ (i - 1)) / α ∧\n      Int.fract ((x : ℝ) / α ^ i) -\n        Int.fract ((x : ℝ) / α ^ (i - 1)) / α < 1 - 1 / α\n\n/-- Question 1 for all irrational moduli in the lower interval. -/\ndef wishpool_target_prop : Prop :=\n  ∀ α : ℝ, Irrational α → 1 < α → α < (3 + Real.sqrt 5) / 2 →\n    ∀ n : ℕ, 1 ≤ n → ∀ x : ℕ, 1 ≤ x →\n      (khaniValizadehZareiBeattyRange α n x ↔ khaniValizadehZareiBeattyTest α n x)\n",
+    "state": "preparing",
+    "target_digest": "ff8c92102a03678f4ea07f98bc59a280e90442c6372717ee3699827d2b721c83"
+  },
+  "target_id": "proposition"
+}
